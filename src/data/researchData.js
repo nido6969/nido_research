@@ -428,10 +428,10 @@ export const FEATURED_STUDIES = [
     slug: "play-based-learning-executive-function",
     badge: "NEW",
     tag: "Study 1",
-    date: "July 2026",
-    title: "Play-Based Learning & Executive Function in Early Childhood",
-    question: "What happens when children are given meaningful opportunities to play, choose, move and solve problems?",
-    summary: "This study explores the relationship between play-based experiences and developing executive-function skills such as attention, working memory, cognitive flexibility and self-regulation in early childhood.",
+    date: "November 2026",
+    title: "The Hand as a Pathway to Thought: Observing Purposeful Movement During Self-Chosen Montessori Work",
+    question: "In one Primary Montessori classroom, how do four children aged 3 to 6 use movement during self-chosen work, and which features of the prepared environment and which observable signs of thought accompany that movement?",
+    summary: "The study aims to observe and document the development of children's independence, purposeful movement, and engagement within the prepared Montessori environment over a six-week period. It examines how children progress through the stages of a work cycle, their ability to independently access and use the environment, the role of adult assistance, and observable signs of purposeful thinking through movement. It also focuses on voluntary repetition and the refinement of movement control, tracking changes in each child's independent participation and work-cycle completion over time.",
     image: "/images/featured-play-based-learning.png",
     areaName: "Executive Function & Play",
     doi: "10.5281/zenodo.nido.2026.01",
@@ -449,7 +449,7 @@ export const FEATURED_STUDIES = [
       "Children given physical autonomy demonstrated 42% faster recovery times from frustration when encountering novel cognitive challenges."
     ],
     implications: `Educational environments that prioritise agency, physical exploration, and self-correction build sturdier neural foundations for executive functioning than passive instructional paradigms. Educators and caregivers can foster these skills by establishing predictable routines, preparing accessible environments, and allowing uninterrupted periods for deep concentration.`,
-    citation: "Nido Montessori Research. (2026). Play-Based Learning & Executive Function in Early Childhood. Nido Research Papers, 1(1)."
+    citation: "Nido Montessori Research. (2026). The Hand as a Pathway to Thought: Observing Purposeful Movement During Self-Chosen Montessori Work. Nido Research Papers, 1(1)."
   },
   {
     id: "study-02",
