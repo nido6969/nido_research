@@ -31,37 +31,29 @@ const ZenodoLogo = () => (
 );
 
 const OrcidLogo = () => (
-  <svg width="64" height="36" viewBox="0 0 112 40" fill="none" aria-hidden="true">
-    <text
-      x="2"
-      y="27"
-      fontFamily="'Plus Jakarta Sans', Arial, sans-serif"
-      fontWeight="700"
-      fontSize="21"
-      letterSpacing="0.5"
-      fill="#554F47"
+  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }} aria-hidden="true">
+    <span
+      style={{
+        fontFamily: "'Plus Jakarta Sans', Arial, sans-serif",
+        fontWeight: 700,
+        fontSize: '1.05rem',
+        letterSpacing: '0.03em',
+        color: '#554F47',
+        lineHeight: 1,
+      }}
     >
-      ORC
-    </text>
-    <text
-      x="53"
-      y="27"
-      fontFamily="'Plus Jakarta Sans', Arial, sans-serif"
-      fontWeight="700"
-      fontSize="21"
-      fill="#5A713C"
-    >
-      ID
-    </text>
-    <circle cx="56" cy="9" r="3" fill="#5A713C" />
-    <circle cx="94" cy="20" r="12" fill="#5A713C" />
-    <circle cx="90.5" cy="14.2" r="1.4" fill="#FFFFFF" />
-    <rect x="89.4" y="17.2" width="2.2" height="8.6" fill="#FFFFFF" />
-    <path
-      d="M93.8 17.2H97.2C100.3 17.2 102 19 102 21.5C102 24 100.2 25.8 97.1 25.8H93.8V17.2ZM95.9 19V24H97C98.9 24 99.8 23 99.8 21.5C99.8 20 98.9 19 97 19H95.9Z"
-      fill="#FFFFFF"
-    />
-  </svg>
+      ORC<span style={{ color: '#5A713C' }}>iD</span>
+    </span>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="12" r="12" fill="#5A713C" />
+      <circle cx="8.5" cy="6.2" r="1.4" fill="#FFFFFF" />
+      <rect x="7.4" y="9.2" width="2.2" height="8.6" fill="#FFFFFF" />
+      <path
+        d="M11.8 9.2H15.2C18.3 9.2 20 11 20 13.5C20 16 18.2 17.8 15.1 17.8H11.8V9.2ZM13.9 11V16H15C16.9 16 17.8 15 17.8 13.5C17.8 12 16.9 11 15 11H13.9Z"
+        fill="#FFFFFF"
+      />
+    </svg>
+  </div>
 );
 
 const REPOSITORIES = [
@@ -132,6 +124,7 @@ export default function OpenScienceTrustStrip() {
                 border: '1px solid #E5DFD2',
                 boxShadow: '0 2px 8px rgba(0,0,0,0.04)',
                 transition: 'all 0.2s ease',
+                minWidth: 0,
               }}
             >
               <div style={{ flexShrink: 0, display: 'flex', alignItems: 'center' }}>
@@ -155,6 +148,7 @@ export default function OpenScienceTrustStrip() {
                     color: '#5A713C',
                     marginTop: '0.2rem',
                     wordBreak: 'break-word',
+                    overflowWrap: 'anywhere',
                   }}
                 >
                   {repo.sublabel}
@@ -176,20 +170,6 @@ export default function OpenScienceTrustStrip() {
           All NIDO research papers undergo moderation screening and are permanently archived with Digital Object Identifiers (DOIs) on globally recognized open-science repositories—ensuring transparency, academic citability, and open access for educators and families worldwide.
         </p>
       </div>
-
-      <style>{`
-        .open-science-strip-grid {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 1rem;
-        }
-
-        @media (max-width: 900px) {
-          .open-science-strip-grid {
-            grid-template-columns: 1fr;
-          }
-        }
-      `}</style>
     </section>
   );
 }

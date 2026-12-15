@@ -211,15 +211,17 @@ export default function ParentInsightDetailPage() {
             {topic.examples && topic.examples.length > 0 && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '2rem' }}>
                 {topic.examples.map((ex, exIdx) => (
-                  <div key={exIdx} style={{
-                    display: 'grid',
-                    gridTemplateColumns: '1fr 1fr',
-                    gap: '1rem',
-                    padding: '1.25rem',
-                    backgroundColor: '#FAF8F5',
-                    border: '1px solid #E5DFD2',
-                    borderRadius: '10px'
-                  }}>
+                  <div
+                    key={exIdx}
+                    className="responsive-pair-grid"
+                    style={{
+                      gap: '1rem',
+                      padding: '1.25rem',
+                      backgroundColor: '#FAF8F5',
+                      border: '1px solid #E5DFD2',
+                      borderRadius: '10px'
+                    }}
+                  >
                     <div>
                       <div style={{ fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', color: '#8A8275', marginBottom: '0.35rem' }}>
                         Rather than
@@ -356,12 +358,14 @@ export default function ParentInsightDetailPage() {
           </article>
 
           {/* Bottom Pagination / Topic Switcher */}
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: prevTopic && nextTopic ? '1fr 1fr' : '1fr',
-            gap: '1.25rem',
-            marginTop: '2.5rem'
-          }}>
+          <div
+            className={prevTopic && nextTopic ? 'responsive-pair-grid' : undefined}
+            style={{
+              ...(prevTopic && nextTopic ? {} : { display: 'grid', gridTemplateColumns: '1fr' }),
+              gap: '1.25rem',
+              marginTop: '2.5rem'
+            }}
+          >
             {prevTopic && (
               <Link
                 href={`/parent-insights/${prevTopic.slug}`}

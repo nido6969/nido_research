@@ -314,12 +314,14 @@ export default function ResourceDetailPage() {
           </article>
 
           {/* Bottom Pagination / Guide Switcher */}
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: prevArticle && nextArticle ? '1fr 1fr' : '1fr',
-            gap: '1.25rem',
-            marginTop: '2.5rem'
-          }}>
+          <div
+            className={prevArticle && nextArticle ? 'responsive-pair-grid' : undefined}
+            style={{
+              ...(prevArticle && nextArticle ? {} : { display: 'grid', gridTemplateColumns: '1fr' }),
+              gap: '1.25rem',
+              marginTop: '2.5rem'
+            }}
+          >
             {prevArticle && (
               <Link
                 href={`/resources/${prevArticle.slug}`}

@@ -56,14 +56,16 @@ export default function ResearchPage() {
         </div>
 
         {/* Compact Hero Section without Background Animation */}
-        <div style={{
-          backgroundColor: '#FFFFFF',
-          borderRadius: '16px',
-          border: '1px solid #E5DFD2',
-          padding: '2rem 2.25rem',
-          marginBottom: '2rem',
-          boxShadow: '0 2px 10px rgba(0, 0, 0, 0.03)'
-        }}>
+        <div
+          className="card-pad-medium"
+          style={{
+            backgroundColor: '#FFFFFF',
+            borderRadius: '16px',
+            border: '1px solid #E5DFD2',
+            marginBottom: '2rem',
+            boxShadow: '0 2px 10px rgba(0, 0, 0, 0.03)'
+          }}
+        >
           {/* Eyebrow */}
           <div style={{
             display: 'inline-flex',
@@ -174,7 +176,7 @@ export default function ResearchPage() {
                   Our Research Approach
                 </h2>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.25rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '1.25rem' }}>
                   {approachSteps.map((st, idx) => (
                     <BorderGlow key={idx} borderRadius={8} backgroundColor="#FAF3E2" colors={['#234338', '#C99428', '#386684']}>
                       <div style={{ padding: '1.35rem' }}>
@@ -229,7 +231,7 @@ export default function ResearchPage() {
                 Depending on the study, we may draw upon:
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '0.75rem', marginBottom: '1.5rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '0.75rem', marginBottom: '1.5rem' }}>
                 {methodology.sources?.map((src, idx) => (
                   <BorderGlow key={idx} borderRadius={8} backgroundColor="#FAF3E2" colors={['#234338', '#C99428', '#688E7D']}>
                     <div style={{ padding: '0.95rem 1.1rem' }}>

@@ -106,7 +106,7 @@ export default function AboutPage() {
             <h2 style={{ fontFamily: "'Newsreader', serif", fontSize: 'clamp(1.4rem, 2.4vw, 1.75rem)', fontWeight: 600, color: '#234338', marginBottom: '0.85rem' }}>
               Rooted in Open Science &amp; Academic Rigor
             </h2>
-            <p style={{ fontSize: '0.98rem', color: '#1A1714', lineHeight: 1.7, marginBottom: '1.15rem' }}>
+            <p style={{ fontSize: '0.98rem', color: '#1A1714', lineHeight: 1.7, marginBottom: '1.15rem', textAlign: 'left' }}>
               Unlike internal school blogs or unverified newsletters, NIDO's research outputs are deposited on{' '}
               <a
                 href="https://osf.io/user/xwmpd"
@@ -205,7 +205,7 @@ export default function AboutPage() {
               Our 6 Guiding Principles
             </h2>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.25rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '1.25rem' }}>
               {ABOUT_DATA.principles.map((pr, idx) => (
                 <BorderGlow key={idx} borderRadius={8} backgroundColor="#FAF3E2" colors={['#234338', '#C99428', '#5A9B80']}>
                   <div style={{ padding: '1.25rem' }}>
@@ -271,7 +271,7 @@ export default function AboutPage() {
               {ABOUT_DATA.contact.subheading}
             </p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.25rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '1.25rem' }}>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', color: '#DDBB7B', fontSize: '0.76rem', fontWeight: 700, textTransform: 'uppercase', marginBottom: '0.35rem' }}>
                   <MapPin size={15} />

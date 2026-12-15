@@ -65,7 +65,7 @@ export default function ContactPage() {
         </BorderGlow>
 
         {/* Two-Column Grid: Contact Form & Campus Information (Stacks on mobile) */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', alignItems: 'start' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '2rem', alignItems: 'start' }}>
           
           {/* Form with BorderGlow */}
           <BorderGlow borderRadius={12} backgroundColor="#FFFFFF" colors={['#234338', '#DDBB7B', '#4D8A74']}>

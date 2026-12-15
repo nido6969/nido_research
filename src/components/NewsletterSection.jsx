@@ -34,16 +34,18 @@ export default function NewsletterSection() {
           colors={['#DDBB7B', '#2E6351', '#FFE39B']}
           fillOpacity={0.3}
         >
-          <div style={{
-            padding: '2.75rem 3.25rem',
-            color: '#FFFFFF',
-            position: 'relative',
-            overflow: 'hidden'
-          }}>
+          <div
+            className="newsletter-card-pad"
+            style={{
+              color: '#FFFFFF',
+              position: 'relative',
+              overflow: 'hidden'
+            }}
+          >
             <div style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-              gap: '2.5rem',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+              gap: '2rem',
               alignItems: 'center'
             }} className="newsletter-grid">
               
@@ -87,7 +89,7 @@ export default function NewsletterSection() {
                   backgroundColor: 'rgba(255, 255, 255, 0.05)',
                   border: '1px solid rgba(221, 187, 123, 0.28)',
                   borderRadius: '12px',
-                  padding: '1.75rem 2rem',
+                  padding: 'clamp(1.1rem, 2.5vw, 1.75rem) clamp(1rem, 2.5vw, 2rem)',
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '1.25rem',
@@ -143,7 +145,7 @@ export default function NewsletterSection() {
                     </div>
                   ) : (
                     <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-                      <div style={{
+                      <div className="newsletter-form-row-wrap" style={{
                         display: 'flex',
                         backgroundColor: '#FFFFFF',
                         borderRadius: '8px',
@@ -159,6 +161,7 @@ export default function NewsletterSection() {
                           onChange={(e) => setEmail(e.target.value)}
                           style={{
                             flex: 1,
+                            minWidth: 0,
                             border: 'none',
                             outline: 'none',
                             fontFamily: "'Plus Jakarta Sans', sans-serif",

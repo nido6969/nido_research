@@ -103,7 +103,7 @@ export default function PublicationsPage({ cmsStudies = [] }) {
             </span>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.25rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1.25rem' }}>
             {catalog.map((study) => {
               const isExternalPreprint = Boolean(study.isPublishedPreprint && study.externalUrl);
               const handleStudyClick = () => {
@@ -248,20 +248,20 @@ export default function PublicationsPage({ cmsStudies = [] }) {
                 href="https://doi.org/10.35542/osf.io/3e95a_v1"
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ color: '#234338', fontWeight: 600, textDecoration: 'underline', wordBreak: 'break-all' }}
+                style={{ color: '#234338', fontWeight: 600, textDecoration: 'underline', overflowWrap: 'anywhere', wordBreak: 'break-word' }}
               >
                 https://doi.org/10.35542/osf.io/3e95a_v1
               </a>
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
-              <div style={{ fontSize: '0.86rem', color: '#554F47' }}>
+              <div style={{ fontSize: '0.86rem', color: '#554F47', minWidth: 0 }}>
                 <strong style={{ color: '#1A1714' }}>Author ORCID:</strong>{' '}
                 <a
                   href="https://orcid.org/0009-0002-8830-5476"
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{ color: '#234338', fontWeight: 600, textDecoration: 'underline' }}
+                  style={{ color: '#234338', fontWeight: 600, textDecoration: 'underline', overflowWrap: 'anywhere', wordBreak: 'break-word' }}
                 >
                   https://orcid.org/0009-0002-8830-5476
                 </a>
@@ -297,7 +297,7 @@ export default function PublicationsPage({ cmsStudies = [] }) {
             <h2 style={{ fontFamily: "'Newsreader', serif", fontSize: 'clamp(1.4rem, 2.2vw, 1.65rem)', fontWeight: 600, color: '#234338', marginBottom: '1.25rem' }}>
               Publication Categories
             </h2>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '1rem' }}>
               {PUBLICATIONS_DATA.categories.map((cat, idx) => (
                 <BorderGlow key={idx} borderRadius={8} backgroundColor="#FAF3E2" colors={['#234338', '#DDBB7B', '#5A9B80']}>
                   <div style={{ padding: '1rem' }}>

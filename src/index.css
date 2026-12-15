@@ -1072,8 +1072,30 @@ img {
 
 .featured-studies-grid {
   display: grid !important;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)) !important;
   gap: 1.75rem !important;
+}
+
+.open-science-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.responsive-pair-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.newsletter-card-pad {
+  padding: 2.75rem 3.25rem;
+}
+
+@media (max-width: 900px) {
+  .open-science-strip-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .updates-strip-grid {
@@ -1125,6 +1147,32 @@ img {
 @media (max-width: 768px) {
   html {
     font-size: 15px;
+  }
+
+  p, article p, .article-content p, .reader-content-card p, .content-body p {
+    text-align: left;
+    text-justify: auto;
+    hyphens: none;
+    -webkit-hyphens: none;
+  }
+
+  .responsive-pair-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .newsletter-card-pad {
+    padding: 1.5rem 1.15rem;
+  }
+
+  .newsletter-form-row-wrap {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 0.5rem;
+    padding: 0.5rem !important;
+  }
+
+  .newsletter-form-row-wrap input {
+    padding: 0.45rem 0.5rem;
   }
 
   .container-standard,
