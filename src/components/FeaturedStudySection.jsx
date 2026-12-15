@@ -9,12 +9,16 @@ export default function FeaturedStudySection({ onSelectPaper, onViewAll }) {
   const featuredCards = FEATURED_STUDIES.map((study) => ({
     id: study.id,
     badge: study.badge || 'PUBLISHED',
+    isPublishedPreprint: Boolean(study.isPublishedPreprint),
     icon: <FileText size={16} color="#234338" />,
     date: study.date || '2026',
     title: study.title,
+    authorLine: study.authorLine,
     question: study.question,
     summary: study.summary,
     image: study.image,
+    externalUrl: study.externalUrl,
+    externalButtonLabel: study.externalButtonLabel,
     rawPaper: study
   }));
 
@@ -64,6 +68,17 @@ export default function FeaturedStudySection({ onSelectPaper, onViewAll }) {
         <div className="featured-studies-grid">
           {featuredCards.map((card, index) => {
             const isOriginal = index === 0;
+            const isExternalPreprint = Boolean(card.isPublishedPreprint && card.externalUrl);
+            const isClickable = isOriginal || isExternalPreprint;
+
+            const handleCardClick = () => {
+              if (isOriginal) {
+                onSelectPaper(card.rawPaper);
+              } else if (isExternalPreprint) {
+                window.open(card.externalUrl, '_blank', 'noopener,noreferrer');
+              }
+            };
+
             return (
               <BorderGlow
                 key={card.id}
@@ -72,12 +87,12 @@ export default function FeaturedStudySection({ onSelectPaper, onViewAll }) {
                 edgeSensitivity={28}
                 glowRadius={30}
                 colors={['#234338', '#DDBB7B', '#4D8A74']}
-                className={`study-card ${isOriginal ? 'hover-lift' : ''}`}
-                onClick={isOriginal ? () => onSelectPaper(card.rawPaper) : undefined}
-                style={{ cursor: isOriginal ? 'pointer' : 'default' }}
+                className={`study-card ${isClickable ? 'hover-lift' : ''}`}
+                onClick={isClickable ? handleCardClick : undefined}
+                style={{ cursor: isClickable ? 'pointer' : 'default' }}
               >
                 <div style={{
-                  cursor: isOriginal ? 'pointer' : 'default',
+                  cursor: isClickable ? 'pointer' : 'default',
                   display: 'flex',
                   flexDirection: 'column',
                   height: '100%'
@@ -102,7 +117,7 @@ export default function FeaturedStudySection({ onSelectPaper, onViewAll }) {
                         height: '100%',
                         objectFit: 'cover',
                         display: 'block',
-                        transition: isOriginal ? 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)' : 'none'
+                        transition: isClickable ? 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)' : 'none'
                       }}
                     />
                     
@@ -111,8 +126,9 @@ export default function FeaturedStudySection({ onSelectPaper, onViewAll }) {
                       position: 'absolute',
                       top: '0.85rem',
                       left: '0.85rem',
-                      backgroundColor: '#FFFFFF',
-                      color: '#1A1714',
+                      backgroundColor: isExternalPreprint ? '#234338' : '#FFFFFF',
+                      color: isExternalPreprint ? '#FFFFFF' : '#1A1714',
+                      border: isExternalPreprint ? '1px solid #C88528' : 'none',
                       fontSize: '0.66rem',
                       fontWeight: 700,
                       letterSpacing: '0.08em',
@@ -121,11 +137,11 @@ export default function FeaturedStudySection({ onSelectPaper, onViewAll }) {
                       borderRadius: '4px',
                       boxShadow: '0 2px 5px rgba(0,0,0,0.12)'
                     }}>
-                      {isOriginal ? card.badge : 'IN PROGRESS'}
+                      {isOriginal || isExternalPreprint ? card.badge : 'IN PROGRESS'}
                     </span>
 
                     {/* Circular Action Badge at bottom right of photo */}
-                    {isOriginal && (
+                    {isClickable && (
                       <div 
                         className="study-circle-badge"
                         style={{
@@ -161,7 +177,7 @@ export default function FeaturedStudySection({ onSelectPaper, onViewAll }) {
                       fontWeight: 700,
                       textTransform: 'uppercase',
                       letterSpacing: '0.08em',
-                      color: '#948D82',
+                      color: isExternalPreprint ? '#234338' : '#948D82',
                       marginBottom: '0.55rem'
                     }}>
                       {card.date}
@@ -174,10 +190,23 @@ export default function FeaturedStudySection({ onSelectPaper, onViewAll }) {
                       fontWeight: 600,
                       color: '#1A1714',
                       lineHeight: 1.3,
-                      marginBottom: '0.75rem'
+                      marginBottom: card.authorLine ? '0.45rem' : '0.75rem'
                     }}>
                       {card.title}
                     </h3>
+
+                    {/* Author Line */}
+                    {card.authorLine && (
+                      <div style={{
+                        fontSize: '0.82rem',
+                        fontWeight: 600,
+                        color: '#C88528',
+                        lineHeight: 1.4,
+                        marginBottom: '0.65rem'
+                      }}>
+                        {card.authorLine}
+                      </div>
+                    )}
 
                     {/* Question / Subtitle */}
                     {card.question && (
@@ -220,6 +249,26 @@ export default function FeaturedStudySection({ onSelectPaper, onViewAll }) {
                         <span>Read Study</span>
                         <ArrowRight size={14} />
                       </div>
+                    ) : isExternalPreprint ? (
+                      <a
+                        href={card.externalUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="read-study-link"
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.35rem',
+                          fontSize: '0.85rem',
+                          fontWeight: 700,
+                          color: '#234338',
+                          textDecoration: 'none',
+                          transition: 'all 0.2s ease'
+                        }}
+                      >
+                        <span>{card.externalButtonLabel || 'Read Preprint on OSF ↗'}</span>
+                      </a>
                     ) : (
                       <div 
                         style={{

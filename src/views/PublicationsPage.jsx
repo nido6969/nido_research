@@ -105,6 +105,15 @@ export default function PublicationsPage({ cmsStudies = [] }) {
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.25rem' }}>
             {catalog.map((study) => {
+              const isExternalPreprint = Boolean(study.isPublishedPreprint && study.externalUrl);
+              const handleStudyClick = () => {
+                if (isExternalPreprint) {
+                  window.open(study.externalUrl, '_blank', 'noopener,noreferrer');
+                } else {
+                  navigate(`/research-studies/${study.slug}`);
+                }
+              };
+
               return (
                 <BorderGlow
                   key={study.id}
@@ -114,7 +123,7 @@ export default function PublicationsPage({ cmsStudies = [] }) {
                   glowRadius={30}
                   colors={['#234338', '#DDBB7B', '#4D8A74']}
                   className="study-card hover-lift"
-                  onClick={() => navigate(`/research-studies/${study.slug}`)}
+                  onClick={handleStudyClick}
                   style={{ cursor: 'pointer' }}
                 >
                   <div 
@@ -139,8 +148,9 @@ export default function PublicationsPage({ cmsStudies = [] }) {
                         position: 'absolute',
                         top: '0.75rem',
                         left: '0.75rem',
-                        backgroundColor: '#FFFFFF',
-                        color: '#1A1714',
+                        backgroundColor: isExternalPreprint ? '#234338' : '#FFFFFF',
+                        color: isExternalPreprint ? '#FFFFFF' : '#1A1714',
+                        border: isExternalPreprint ? '1px solid #C88528' : 'none',
                         fontSize: '0.62rem',
                         fontWeight: 700,
                         letterSpacing: '0.08em',
@@ -155,19 +165,36 @@ export default function PublicationsPage({ cmsStudies = [] }) {
 
                     {/* Content */}
                     <div style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', flex: 1 }}>
-                      <div style={{ fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase', color: '#C99428', marginBottom: '0.35rem' }}>
-                        {study.status || 'Research Study'} | {study.date}
+                      <div style={{ fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase', color: isExternalPreprint ? '#234338' : '#C99428', marginBottom: '0.35rem' }}>
+                        {isExternalPreprint ? study.date : `${study.status || 'Research Study'} | ${study.date}`}
                       </div>
-                      <h3 style={{ fontFamily: "'Newsreader', serif", fontSize: '1.15rem', fontWeight: 600, color: '#1A1714', lineHeight: 1.3, marginBottom: '0.5rem' }}>
+                      <h3 style={{ fontFamily: "'Newsreader', serif", fontSize: '1.15rem', fontWeight: 600, color: '#1A1714', lineHeight: 1.3, marginBottom: study.authorLine ? '0.35rem' : '0.5rem' }}>
                         {study.title}
                       </h3>
+                      {study.authorLine && (
+                        <div style={{ fontSize: '0.8rem', fontWeight: 600, color: '#C88528', marginBottom: '0.5rem' }}>
+                          {study.authorLine}
+                        </div>
+                      )}
                       <p style={{ fontSize: '0.84rem', color: '#5C564E', lineHeight: 1.5, marginBottom: '1rem', flex: 1 }}>
                         {study.summary}
                       </p>
-                      <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.84rem', fontWeight: 600, color: '#234338' }}>
-                        <span>Read Publication</span>
-                        <ArrowRight size={13} />
-                      </div>
+                      {isExternalPreprint ? (
+                        <a
+                          href={study.externalUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.84rem', fontWeight: 700, color: '#234338', textDecoration: 'none' }}
+                        >
+                          <span>{study.externalButtonLabel || 'Read Preprint on OSF ↗'}</span>
+                        </a>
+                      ) : (
+                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.84rem', fontWeight: 600, color: '#234338' }}>
+                          <span>Read Publication</span>
+                          <ArrowRight size={13} />
+                        </div>
+                      )}
                     </div>
                   </div>
                 </BorderGlow>
@@ -175,6 +202,94 @@ export default function PublicationsPage({ cmsStudies = [] }) {
             })}
           </div>
         </div>
+
+        {/* Academic Preprint Citation Entry */}
+        <BorderGlow borderRadius={12} backgroundColor="#FFFFFF" colors={['#234338', '#C88528', '#5A9B80']} style={{ marginBottom: '2.5rem' }}>
+          <div className="card-pad-standard">
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '0.75rem' }}>
+              <span style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                fontSize: '0.68rem',
+                fontWeight: 700,
+                letterSpacing: '0.09em',
+                textTransform: 'uppercase',
+                backgroundColor: '#234338',
+                color: '#FFFFFF',
+                border: '1px solid #C88528',
+                padding: '0.24rem 0.65rem',
+                borderRadius: '4px'
+              }}>
+                PUBLISHED PREPRINT
+              </span>
+              <span style={{ fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#234338' }}>
+                NOVEMBER 2026 · EDARXIV / OSF
+              </span>
+            </div>
+
+            <h3 style={{ fontFamily: "'Newsreader', serif", fontSize: '1.25rem', fontWeight: 600, color: '#1A1714', lineHeight: 1.35, marginBottom: '0.65rem' }}>
+              Functional Daily Protocols in Hyderabad Montessori Preschools: A Comparative Review of Website-Published Schedules and Routines (Ages 14 Months–6 Years)
+            </h3>
+
+            <div style={{
+              backgroundColor: '#FAF3E2',
+              border: '1px solid #E5DFD2',
+              borderLeft: '4px solid #234338',
+              borderRadius: '6px',
+              padding: '0.95rem 1.15rem',
+              fontSize: '0.92rem',
+              color: '#1A1714',
+              lineHeight: 1.6,
+              marginBottom: '0.9rem'
+            }}>
+              <strong>Citation:</strong>{' '}
+              Goyal, S. (2026). Functional Daily Protocols in Hyderabad Montessori Preschools: A Comparative Review of Website-Published Schedules and Routines (Ages 14 Months–6 Years). EdArXiv / OSF Preprints.{' '}
+              <a
+                href="https://doi.org/10.35542/osf.io/3e95a_v1"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: '#234338', fontWeight: 600, textDecoration: 'underline', wordBreak: 'break-all' }}
+              >
+                https://doi.org/10.35542/osf.io/3e95a_v1
+              </a>
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
+              <div style={{ fontSize: '0.86rem', color: '#554F47' }}>
+                <strong style={{ color: '#1A1714' }}>Author ORCID:</strong>{' '}
+                <a
+                  href="https://orcid.org/0009-0002-8830-5476"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: '#234338', fontWeight: 600, textDecoration: 'underline' }}
+                >
+                  https://orcid.org/0009-0002-8830-5476
+                </a>
+              </div>
+
+              <a
+                href="https://doi.org/10.35542/osf.io/3e95a_v1"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.4rem',
+                  backgroundColor: '#234338',
+                  color: '#FFFFFF',
+                  padding: '0.55rem 1.1rem',
+                  borderRadius: '6px',
+                  fontSize: '0.84rem',
+                  fontWeight: 600,
+                  textDecoration: 'none',
+                  border: '1px solid #C88528'
+                }}
+              >
+                <span>View Full Preprint (OSF) ↗</span>
+              </a>
+            </div>
+          </div>
+        </BorderGlow>
 
         {/* 5 Publication Categories */}
         <BorderGlow borderRadius={12} backgroundColor="#FFFFFF" colors={['#234338', '#C99428', '#386684']} style={{ marginBottom: '2rem' }}>

@@ -2,6 +2,7 @@
 import React from 'react';
 import { useNavigate } from '../lib/navigation';
 import HeroSection from '../components/HeroSection';
+import OpenScienceTrustStrip from '../components/OpenScienceTrustStrip';
 import FeaturedStudySection from '../components/FeaturedStudySection';
 import ExploreWorkSection from '../components/ExploreWorkSection';
 import NewsletterSection from '../components/NewsletterSection';
@@ -30,6 +31,9 @@ export default function HomePage() {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
       />
+
+      {/* Open Science & Repository Indexing Trust Strip */}
+      <OpenScienceTrustStrip />
 
       {/* Featured Studies Grid */}
       <FeaturedStudySection 

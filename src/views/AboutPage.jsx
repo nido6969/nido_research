@@ -94,6 +94,107 @@ export default function AboutPage() {
           </div>
         </BorderGlow>
 
+        {/* Highlighted Callout Card: Why Open-Science Preprints Matter */}
+        <BorderGlow borderRadius={12} backgroundColor="#EEF4F0" colors={['#234338', '#5A713C', '#C88528']} style={{ marginBottom: '2rem' }}>
+          <div
+            className="card-pad-standard"
+            style={{
+              borderLeft: '4px solid #234338',
+              borderRadius: '12px'
+            }}
+          >
+            <h2 style={{ fontFamily: "'Newsreader', serif", fontSize: 'clamp(1.4rem, 2.4vw, 1.75rem)', fontWeight: 600, color: '#234338', marginBottom: '0.85rem' }}>
+              Rooted in Open Science &amp; Academic Rigor
+            </h2>
+            <p style={{ fontSize: '0.98rem', color: '#1A1714', lineHeight: 1.7, marginBottom: '1.15rem' }}>
+              Unlike internal school blogs or unverified newsletters, NIDO's research outputs are deposited on{' '}
+              <a
+                href="https://osf.io/user/xwmpd"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ fontWeight: 700, color: '#234338', textDecoration: 'underline' }}
+              >
+                OSF (Open Science Framework), EdArXiv,
+              </a>{' '}
+              and{' '}
+              <a
+                href="https://zenodo.org/communities/nidomontessoripreschool/records?q=&l=list&p=1&s=10&sort=newest"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ fontWeight: 700, color: '#234338', textDecoration: 'underline' }}
+              >
+                Zenodo
+              </a>
+              —international open-science repositories used by universities and education researchers worldwide. Every paper undergoes moderation screening, receives a permanent DOI for academic citation, and remains openly verifiable—reflecting our commitment to transparent, evidence-based Montessori practice.
+            </p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem' }}>
+              <a
+                href="https://osf.io/user/xwmpd"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.35rem',
+                  fontSize: '0.78rem',
+                  fontWeight: 600,
+                  color: '#234338',
+                  backgroundColor: '#FFFFFF',
+                  border: '1px solid #D6E4DB',
+                  borderRadius: '8px',
+                  padding: '0.4rem 0.8rem',
+                  textDecoration: 'none'
+                }}
+              >
+                <span>OSF &amp; EdArXiv Profile</span>
+                <ExternalLink size={12} />
+              </a>
+              <a
+                href="https://zenodo.org/communities/nidomontessoripreschool/records?q=&l=list&p=1&s=10&sort=newest"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.35rem',
+                  fontSize: '0.78rem',
+                  fontWeight: 600,
+                  color: '#234338',
+                  backgroundColor: '#FFFFFF',
+                  border: '1px solid #D6E4DB',
+                  borderRadius: '8px',
+                  padding: '0.4rem 0.8rem',
+                  textDecoration: 'none'
+                }}
+              >
+                <span>Zenodo Repository</span>
+                <ExternalLink size={12} />
+              </a>
+              <a
+                href="https://orcid.org/0009-0002-8830-5476"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.35rem',
+                  fontSize: '0.78rem',
+                  fontWeight: 600,
+                  color: '#234338',
+                  backgroundColor: '#FFFFFF',
+                  border: '1px solid #D6E4DB',
+                  borderRadius: '8px',
+                  padding: '0.4rem 0.8rem',
+                  textDecoration: 'none'
+                }}
+              >
+                <span>ORCID Registry</span>
+                <ExternalLink size={12} />
+              </a>
+            </div>
+          </div>
+        </BorderGlow>
+
         {/* Our 6 Guiding Principles with BorderGlow */}
         <BorderGlow borderRadius={12} backgroundColor="#FFFFFF" colors={['#234338', '#DDBB7B', '#4D8A74']} style={{ marginBottom: '2rem' }}>
           <div className="card-pad-standard">
