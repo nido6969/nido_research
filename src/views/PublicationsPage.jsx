@@ -104,8 +104,14 @@ export default function PublicationsPage({ cmsStudies = [] }) {
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1.25rem' }}>
-            {catalog.map((study) => {
+            {catalog.map((study, index) => {
+              const isOriginal = index === 0 || study.id === 'study-founding-case-study';
               const isExternalPreprint = Boolean(study.isPublishedPreprint && study.externalUrl);
+              const isCmsStudy = Boolean(study.fromCms);
+              const isClickable = isOriginal || isExternalPreprint || isCmsStudy;
+              const cleanedStatus = study.status
+                ? study.status.replace(/\bpublished\b/gi, '').replace(/\s+/g, ' ').trim()
+                : '';
               const handleStudyClick = () => {
                 if (isExternalPreprint) {
                   window.open(study.externalUrl, '_blank', 'noopener,noreferrer');
@@ -122,13 +128,13 @@ export default function PublicationsPage({ cmsStudies = [] }) {
                   edgeSensitivity={28}
                   glowRadius={30}
                   colors={['#234338', '#DDBB7B', '#4D8A74']}
-                  className="study-card hover-lift"
-                  onClick={handleStudyClick}
-                  style={{ cursor: 'pointer' }}
+                  className={`study-card ${isClickable ? 'hover-lift' : ''}`}
+                  onClick={isClickable ? handleStudyClick : undefined}
+                  style={{ cursor: isClickable ? 'pointer' : 'default' }}
                 >
                   <div 
                     style={{
-                      cursor: 'pointer',
+                      cursor: isClickable ? 'pointer' : 'default',
                       display: 'flex',
                       flexDirection: 'column',
                       height: '100%'
@@ -166,7 +172,7 @@ export default function PublicationsPage({ cmsStudies = [] }) {
                     {/* Content */}
                     <div style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', flex: 1 }}>
                       <div style={{ fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase', color: isExternalPreprint ? '#234338' : '#C99428', marginBottom: '0.35rem' }}>
-                        {isExternalPreprint ? study.date : `${study.status || 'Research Study'} | ${study.date}`}
+                        {isExternalPreprint ? study.date : [cleanedStatus, study.date].filter(Boolean).join(' | ')}
                       </div>
                       <h3 style={{ fontFamily: "'Newsreader', serif", fontSize: '1.15rem', fontWeight: 600, color: '#1A1714', lineHeight: 1.3, marginBottom: study.authorLine ? '0.35rem' : '0.5rem' }}>
                         {study.title}
@@ -189,10 +195,24 @@ export default function PublicationsPage({ cmsStudies = [] }) {
                         >
                           <span>{study.externalButtonLabel || 'Read Preprint on OSF ↗'}</span>
                         </a>
-                      ) : (
+                      ) : isOriginal || isCmsStudy ? (
                         <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.84rem', fontWeight: 600, color: '#234338' }}>
                           <span>Read Publication</span>
                           <ArrowRight size={13} />
+                        </div>
+                      ) : (
+                        <div
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '0.35rem',
+                            fontSize: '0.82rem',
+                            fontWeight: 600,
+                            color: '#8C857B',
+                            userSelect: 'none'
+                          }}
+                        >
+                          <span>Study in Progress</span>
                         </div>
                       )}
                     </div>
