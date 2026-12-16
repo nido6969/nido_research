@@ -14,7 +14,7 @@ export const INSTITUTION_INFO = {
     "Always with the child at the centre."
   ],
   stats: {
-    studiesPublished: "2+",
+    studiesPublished: "10",
     ongoingProjects: "7",
     educatorsContributors: "5+"
   },

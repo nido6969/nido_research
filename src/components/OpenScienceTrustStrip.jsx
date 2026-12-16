@@ -1,82 +1,42 @@
 'use client';
 import React from 'react';
 
-const OsfLogo = () => (
-  <svg width="42" height="42" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-    <circle cx="32" cy="11" r="5.5" fill="#234338" />
-    <circle cx="46.8" cy="17.2" r="5.5" fill="#3B6958" />
-    <circle cx="53" cy="32" r="5.5" fill="#234338" />
-    <circle cx="46.8" cy="46.8" r="5.5" fill="#3B6958" />
-    <circle cx="32" cy="53" r="5.5" fill="#234338" />
-    <circle cx="17.2" cy="46.8" r="5.5" fill="#3B6958" />
-    <circle cx="11" cy="32" r="5.5" fill="#234338" />
-    <circle cx="17.2" cy="17.2" r="5.5" fill="#3B6958" />
-  </svg>
-);
-
-const ZenodoLogo = () => (
-  <svg width="42" height="42" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-    <rect x="6" y="6" width="52" height="52" rx="12" fill="#EEF4F0" stroke="#D6E4DB" strokeWidth="1.5" />
-    <path
-      d="M17 39C20.5 31.5 28 24.5 47 21C41 25.5 37.5 30.5 36.5 36.5C33.5 35.5 29.5 36 27 38.5C30 40.5 34.5 41 39 39.5C35.5 44 26 45.5 17 39Z"
-      fill="#234338"
-    />
-    <path
-      d="M21 43.5C27 45 34 44 39.5 41.5"
-      stroke="#5A713C"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-    />
-  </svg>
-);
-
-const OrcidLogo = () => (
-  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }} aria-hidden="true">
-    <span
-      style={{
-        fontFamily: "'Plus Jakarta Sans', Arial, sans-serif",
-        fontWeight: 700,
-        fontSize: '1.05rem',
-        letterSpacing: '0.03em',
-        color: '#554F47',
-        lineHeight: 1,
-      }}
-    >
-      ORC<span style={{ color: '#5A713C' }}>iD</span>
-    </span>
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-      <circle cx="12" cy="12" r="12" fill="#5A713C" />
-      <circle cx="8.5" cy="6.2" r="1.4" fill="#FFFFFF" />
-      <rect x="7.4" y="9.2" width="2.2" height="8.6" fill="#FFFFFF" />
-      <path
-        d="M11.8 9.2H15.2C18.3 9.2 20 11 20 13.5C20 16 18.2 17.8 15.1 17.8H11.8V9.2ZM13.9 11V16H15C16.9 16 17.8 15 17.8 13.5C17.8 12 16.9 11 15 11H13.9Z"
-        fill="#FFFFFF"
-      />
-    </svg>
-  </div>
-);
-
 const REPOSITORIES = [
   {
     id: 'osf-edarxiv',
     title: 'OSF (Open Science Framework) & EdArXiv',
     sublabel: 'Education Research Preprint Server',
     href: 'https://osf.io/user/xwmpd',
-    logo: <OsfLogo />,
+    logoSrc: '/images/osf-logo.svg',
+    logoAlt: 'OSF (Open Science Framework) Official Logo',
+    logoStyle: { height: '38px', width: '38px', objectFit: 'contain', display: 'block' },
   },
   {
     id: 'zenodo',
     title: 'Zenodo (CERN)',
     sublabel: 'Open-Access Research Repository',
     href: 'https://zenodo.org/communities/nidomontessoripreschool/records?q=&l=list&p=1&s=10&sort=newest',
-    logo: <ZenodoLogo />,
+    logoSrc: '/images/zenodo-logo.svg',
+    logoAlt: 'Zenodo Official Logo',
+    logoStyle: { height: '30px', width: 'auto', maxWidth: '84px', objectFit: 'contain', display: 'block' },
   },
   {
     id: 'orcid',
     title: 'ORCID',
     sublabel: 'Verified Researcher Registry (https://orcid.org)',
     href: 'https://orcid.org/0009-0002-8830-5476',
-    logo: <OrcidLogo />,
+    logoSrc: '/images/orcid-logo.svg',
+    logoAlt: 'ORCID Official Logo',
+    logoStyle: { height: '26px', width: 'auto', maxWidth: '80px', objectFit: 'contain', display: 'block' },
+  },
+  {
+    id: 'ssrn',
+    title: 'SSRN (Social Science Research Network)',
+    sublabel: 'Elsevier Open-Access Research Repository',
+    href: 'https://dx.doi.org/10.2139/ssrn.7773600',
+    logoSrc: '/images/ssrn-logo.svg',
+    logoAlt: 'SSRN Official Logo',
+    logoStyle: { height: '26px', width: 'auto', maxWidth: '72px', objectFit: 'contain', display: 'block' },
   },
 ];
 
@@ -116,7 +76,7 @@ export default function OpenScienceTrustStrip() {
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: '0.9rem',
+                gap: '0.85rem',
                 textDecoration: 'none',
                 padding: '0.75rem 1rem',
                 borderRadius: '10px',
@@ -128,7 +88,11 @@ export default function OpenScienceTrustStrip() {
               }}
             >
               <div style={{ flexShrink: 0, display: 'flex', alignItems: 'center' }}>
-                {repo.logo}
+                <img
+                  src={repo.logoSrc}
+                  alt={repo.logoAlt}
+                  style={repo.logoStyle}
+                />
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.28, minWidth: 0 }}>
                 <span

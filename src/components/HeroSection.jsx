@@ -231,8 +231,7 @@ export default function HeroSection({ onExploreClick, onAboutClick }) {
                   >
                     <div>
                       <div style={{ display: 'flex', alignItems: 'baseline', fontSize: '1.25rem', fontWeight: 700, color: '#1A1714', lineHeight: 1.1 }}>
-                        <Counter value={2} fontSize={20} fontWeight={700} textColor="#1A1714" />
-                        <span>+</span>
+                        <Counter value={10} fontSize={20} fontWeight={700} textColor="#1A1714" />
                       </div>
                       <div style={{ fontSize: '0.72rem', color: '#7E766D', lineHeight: 1.25, marginTop: '0.2rem' }}>Studies Published</div>
                     </div>
