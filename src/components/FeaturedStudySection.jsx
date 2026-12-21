@@ -9,9 +9,11 @@ export default function FeaturedStudySection({ onSelectPaper, onViewAll }) {
   const featuredCards = FEATURED_STUDIES.map((study) => ({
     id: study.id,
     badge: study.badge || 'PUBLISHED',
+    showBadgeOnHome: Boolean(study.showBadgeOnHome),
     isPublishedPreprint: Boolean(study.isPublishedPreprint),
     icon: <FileText size={16} color="#234338" />,
     date: study.date || '2026',
+    metaLine: study.metaLine,
     title: study.title,
     authorLine: study.authorLine,
     question: study.question,
@@ -19,6 +21,7 @@ export default function FeaturedStudySection({ onSelectPaper, onViewAll }) {
     image: study.image,
     externalUrl: study.externalUrl,
     externalButtonLabel: study.externalButtonLabel,
+    inProgressLabel: study.inProgressLabel,
     rawPaper: study
   }));
 
@@ -137,7 +140,7 @@ export default function FeaturedStudySection({ onSelectPaper, onViewAll }) {
                       borderRadius: '4px',
                       boxShadow: '0 2px 5px rgba(0,0,0,0.12)'
                     }}>
-                      {isOriginal || isExternalPreprint ? card.badge : 'IN PROGRESS'}
+                      {isOriginal || isExternalPreprint || card.showBadgeOnHome ? card.badge : 'IN PROGRESS'}
                     </span>
 
                     {/* Circular Action Badge at bottom right of photo */}
@@ -180,7 +183,7 @@ export default function FeaturedStudySection({ onSelectPaper, onViewAll }) {
                       color: isExternalPreprint ? '#234338' : '#948D82',
                       marginBottom: '0.55rem'
                     }}>
-                      {card.date}
+                      {card.metaLine || card.date}
                     </div>
 
                     {/* Title */}
@@ -281,7 +284,7 @@ export default function FeaturedStudySection({ onSelectPaper, onViewAll }) {
                           userSelect: 'none'
                         }}
                       >
-                        <span>Study in Progress</span>
+                        <span>{card.inProgressLabel || 'Study in Progress'}</span>
                       </div>
                     )}
                   </div>

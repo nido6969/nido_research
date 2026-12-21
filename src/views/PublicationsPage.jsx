@@ -172,7 +172,7 @@ export default function PublicationsPage({ cmsStudies = [] }) {
                     {/* Content */}
                     <div style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', flex: 1 }}>
                       <div style={{ fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase', color: isExternalPreprint ? '#234338' : '#C99428', marginBottom: '0.35rem' }}>
-                        {isExternalPreprint ? study.date : [cleanedStatus, study.date].filter(Boolean).join(' | ')}
+                        {study.metaLine || (isExternalPreprint ? study.date : [cleanedStatus, study.date].filter(Boolean).join(' | '))}
                       </div>
                       <h3 style={{ fontFamily: "'Newsreader', serif", fontSize: '1.15rem', fontWeight: 600, color: '#1A1714', lineHeight: 1.3, marginBottom: study.authorLine ? '0.35rem' : '0.5rem' }}>
                         {study.title}
@@ -212,7 +212,7 @@ export default function PublicationsPage({ cmsStudies = [] }) {
                             userSelect: 'none'
                           }}
                         >
-                          <span>Study in Progress</span>
+                          <span>{study.inProgressLabel || 'Study in Progress'}</span>
                         </div>
                       )}
                     </div>
