@@ -159,17 +159,30 @@ export default function ProjectsPage() {
                 </h3>
 
                 {/* Question in Warm Orange, Italic */}
-                <div style={{
-                  fontSize: '0.94rem',
-                  fontStyle: 'italic',
-                  color: '#C88528',
-                  fontWeight: 500,
-                  lineHeight: 1.5,
-                  marginBottom: '0.85rem',
-                  fontFamily: "'Newsreader', Georgia, serif"
-                }}>
-                  "{proj.question}"
-                </div>
+                {proj.question && (
+                  <div style={{
+                    fontSize: '0.94rem',
+                    fontStyle: 'italic',
+                    color: '#C88528',
+                    fontWeight: 500,
+                    lineHeight: 1.5,
+                    marginBottom: '0.85rem',
+                    fontFamily: "'Newsreader', Georgia, serif"
+                  }}>
+                    "{proj.question}"
+                  </div>
+                )}
+                {!proj.question && proj.meta && (
+                  <div style={{
+                    fontSize: '0.82rem',
+                    fontWeight: 600,
+                    color: '#C88528',
+                    lineHeight: 1.5,
+                    marginBottom: '0.85rem'
+                  }}>
+                    {proj.meta}
+                  </div>
+                )}
 
                 {/* Description in Deep Black */}
                 <p style={{

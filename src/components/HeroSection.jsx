@@ -5,6 +5,7 @@ import SpecularButton from './SpecularButton';
 import BorderGlow from './BorderGlow';
 import Counter from './Counter';
 import CursorGrid from './CursorGrid';
+import { ZENODO_PUBLICATIONS } from '../data/researchData';
 
 export default function HeroSection({ onExploreClick, onAboutClick }) {
   return (
@@ -231,7 +232,7 @@ export default function HeroSection({ onExploreClick, onAboutClick }) {
                   >
                     <div>
                       <div style={{ display: 'flex', alignItems: 'baseline', fontSize: '1.25rem', fontWeight: 700, color: '#1A1714', lineHeight: 1.1 }}>
-                        <Counter value={10} fontSize={20} fontWeight={700} textColor="#1A1714" />
+                        <Counter value={ZENODO_PUBLICATIONS.length} fontSize={20} fontWeight={700} textColor="#1A1714" />
                       </div>
                       <div style={{ fontSize: '0.72rem', color: '#7E766D', lineHeight: 1.25, marginTop: '0.2rem' }}>Studies Published</div>
                     </div>

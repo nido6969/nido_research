@@ -14,7 +14,7 @@ export const INSTITUTION_INFO = {
     "Always with the child at the centre."
   ],
   stats: {
-    studiesPublished: "10",
+    studiesPublished: "8",
     ongoingProjects: "7",
     educatorsContributors: "5+"
   },
@@ -714,7 +714,82 @@ export const RESEARCH_TAB_DATA = {
   }
 };
 
-// SECTION 3: PUBLICATIONS
+// SECTION 3: PUBLICATIONS (Zenodo collection — newest first)
+export const ZENODO_PUBLICATIONS = [
+  {
+    title: "Staff Training and Continuous Professional Development: What Hyderabad Montessori Preschools Reveal About In-Service Training on Their Websites and Social Media",
+    authors: "Shobha Goyal, Shama Firadouse",
+    date: "December 2026",
+    titleUrl: "https://doi.org/10.5281/zenodo.25561243",
+    zenodoUrl: "https://doi.org/10.5281/zenodo.25561243",
+    doi: "10.5281/zenodo.25561243"
+  },
+  {
+    title: "Guide Qualification Benchmarks in Hyderabad Montessori Settings: A Content Analysis of Publicly Stated Teacher Credentials and Training Claims",
+    authors: "Shobha Goyal",
+    date: "December 2026",
+    titleUrl: "https://doi.org/10.5281/zenodo.25559868",
+    zenodoUrl: "https://doi.org/10.5281/zenodo.25559868",
+    doi: "10.5281/zenodo.25559868"
+  },
+  {
+    title: "Safety, Hygiene, and Health Protocols in Hyderabad Montessori Preschools: A Review of Publicly Documented Policies and Practices",
+    authors: "Shama Firadouse",
+    date: "December 2026",
+    titleUrl: "https://doi.org/10.5281/zenodo.24709969",
+    zenodoUrl: "https://doi.org/10.5281/zenodo.24709969",
+    alsoOn: {
+      label: "Also on SSRN",
+      url: "https://doi.org/10.2139/ssrn.7773600"
+    },
+    doi: "10.5281/zenodo.24709969"
+  },
+  {
+    title: "Functional Daily Protocols in Hyderabad Montessori Preschools: A Comparative Review of Website-Published Schedules and Routines (Ages 14 Months–6 Years)",
+    authors: "Shobha Goyal",
+    date: "November 2026",
+    titleUrl: "https://doi.org/10.35542/osf.io/3e95a_v1",
+    zenodoUrl: "https://zenodo.org/records/24334003",
+    alsoOn: {
+      label: "Also on EdArXiv (OSF)",
+      url: "https://doi.org/10.35542/osf.io/3e95a_v1"
+    },
+    doi: "10.35542/osf.io/3e95a_v1"
+  },
+  {
+    title: "Pedagogical Protocol Transparency: How Hyderabad Montessori Schools Describe Their Core Montessori Practices Online",
+    authors: "Shama Firadouse",
+    date: "October 2026",
+    titleUrl: "https://doi.org/10.5281/zenodo.23076933",
+    zenodoUrl: "https://doi.org/10.5281/zenodo.23076933",
+    doi: "10.5281/zenodo.23076933"
+  },
+  {
+    title: "Building a Montessori School from the Ground Up: An Observational Case Study of the Founding Phases of Nido Montessori Preschool, Bachupally",
+    authors: "Shobha Goyal",
+    date: "September 2026",
+    titleUrl: "https://doi.org/10.5281/zenodo.23007763",
+    zenodoUrl: "https://doi.org/10.5281/zenodo.23007763",
+    doi: "10.5281/zenodo.23007763"
+  },
+  {
+    title: "A Comparative Case Study of Montessori Schools in Hyderabad: An Evidence-Based Review of Publicly Available Information",
+    authors: "Shobha Goyal, Shama Firadouse",
+    date: "September 2026",
+    titleUrl: "https://doi.org/10.5281/zenodo.22912325",
+    zenodoUrl: "https://doi.org/10.5281/zenodo.22912325",
+    doi: "10.5281/zenodo.22912325"
+  },
+  {
+    title: "A Scoring Rubric for Evaluating Montessori and Preschool Programmes: A Review of 18 Leading Preschool & Montessori Brands in India",
+    authors: "Shobha Goyal, Veera Bhuvana Chandra Chennamsetty, Sree Lekha Pappireddy, Durga Lakshmi Prasanna Kovvuri",
+    date: "September 2026",
+    titleUrl: "https://doi.org/10.5281/zenodo.22870908",
+    zenodoUrl: "https://doi.org/10.5281/zenodo.22870908",
+    doi: "10.5281/zenodo.22870908"
+  }
+];
+
 export const PUBLICATIONS_DATA = {
   hero: {
     eyebrow: "PUBLICATIONS",
@@ -795,6 +870,23 @@ export const PROJECTS_DATA = {
       status: "Ongoing",
       question: "What can children learn from one another that adults cannot teach in quite the same way?",
       description: "We are observing interactions between children of different ages to better understand peer learning, imitation, leadership, care and cooperation."
+    },
+    {
+      id: "project-05",
+      number: "Project 5",
+      title: "The Hand as a Pathway to Thought: Observing Purposeful Movement During Self-Chosen Montessori Work",
+      status: "In Progress",
+      question: "In one Primary Montessori classroom, how do four children aged 3 to 6 use movement during self-chosen work, and which features of the prepared environment and which observable signs of thought accompany that movement?",
+      description: "The study aims to observe and document the development of children's independence, purposeful movement, and engagement within the prepared Montessori environment over a six-week period. It examines how children progress through the stages of a work cycle, their ability to independently access and use the environment, the role of adult assistance, and observable signs of purposeful thinking through movement. It also focuses on voluntary repetition and the refinement of movement control, tracking changes in each child's independent participation and work-cycle completion over time."
+    },
+    {
+      id: "project-06",
+      number: "Project 6",
+      title: "Setting the Tone: What the First 30 Days Reveal About Settling In to a Montessori Environment",
+      status: "In Progress",
+      question: "",
+      meta: "Sreelekha/Shobha Goyal · NIDO Montessori Preschool, Hyderabad · Data collection December 2026 · Publication expected early 2027",
+      description: "This study explores how children settle into a Montessori environment during their first 30 days. It brings together guides' daily classroom observations of newly enrolled children, parents' home records, the experiences of Nido families whose children have recently settled in, and insights from guides across Montessori schools. It maps which Montessori principles take hold first, from separation and independence to concentration and social connection, and turns the findings into practical, evidence-graded recommendations to help guides and parents get a child's first weeks right."
     }
   ],
   journey: {
